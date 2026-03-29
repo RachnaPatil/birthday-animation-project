@@ -1,0 +1,226 @@
+/* ===== BODY & TRANSITIONS ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #24243e);
+    /* fixed gradient */
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    transform: scale(1.1);
+    transition: 2s;
+}
+
+body.cinematicStart {
+    transform: scale(1);
+}
+
+body.nightMode {
+    background: radial-gradient(circle, #0d0d1a, #1a1a2e);
+    /* fixed gradient */
+    transition: 2s;
+}
+
+/* ===== STARS & HEARTS ===== */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(white 1px, transparent 1px);
+    /* fixed typo */
+    background-size: 40px 40px;
+    animation: moveStars 60s linear infinite;
+    opacity: 0.4;
+    z-index: -2;
+}
+
+@keyframes moveStars {
+    to {
+        transform: translateY(-2000px);
+    }
+}
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 22px;
+    animation: rise 6s linear forwards;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* ===== GIFT ===== */
+#giftScreen {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: #020111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.giftBox {
+    font-size: 90px;
+    cursor: pointer;
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.openGift {
+    animation: openGift 1s forwards;
+}
+
+@keyframes openGift {
+    to {
+        transform: scale(8);
+        opacity: 0;
+    }
+}
+
+/* ===== COUNTDOWN ===== */
+#countdownScreen {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(circle, #000000, #222244);
+    /* fixed gradient */
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    /* HIGHER THAN GIFT */
+    flex-direction: column;
+}
+
+#countText {
+    font-size: 160px;
+    color: gold;
+    text-shadow: 0 0 50px gold, 0 0 100px orange;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+#countText.ding {
+    color: #ff4081;
+    text-shadow: 0 0 50px pink, 0 0 120px #ff69b4;
+    transform: scale(2);
+}
+
+/* ===== MAIN CONTENT ===== */
+.main {
+    opacity: 0;
+    transition: 1s;
+    padding: 20px;
+}
+
+.main.show {
+    opacity: 1;
+}
+
+.title {
+    font-size: 42px;
+    text-shadow: 0 0 20px pink;
+}
+
+/* BALLOONS */
+.balloons span {
+    font-size: 50px;
+    position: absolute;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.3s;
+}
+
+/* CAKE */
+.cake {
+    font-size: 80px;
+    margin: 20px;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4081;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* GALLERY */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.gallery img {
+    width: 260px;
+    border-radius: 15px;
+    transition: .4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+/* MESSAGE BOX */
+.messageBox {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    color: white;
+    text-align: center;
+    line-height: 1.8;
+    font-size: 18px;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+    animation: fadeIn 3s ease;
+}
+
+.messageBox h2 {
+    margin-bottom: 15px;
+    font-size: 26px;
+}
+
+/* MAGIC & FIREWORKS */
+.spark,
+.firework {
+    position: fixed;
+    top: -20px;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes floatMsg {
+    to {
+        transform: translateY(-150px);
+        opacity: 0;
+    }
+}

@@ -1,0 +1,203 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    transform: scale(1.1);
+    transition: 2s;
+}
+
+body.cinematicStart {
+    transform: scale(1);
+}
+
+/* 🌌 STARS */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(white 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: moveStars 60s linear infinite;
+    opacity: .4;
+    z-index: -2;
+}
+
+@keyframes moveStars {
+    to {
+        transform: translateY(-2000px);
+    }
+}
+
+/* 💖 HEARTS */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 22px;
+    animation: rise 6s linear forwards;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* 🎁 GIFT */
+#giftScreen {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: #020111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.giftBox {
+    font-size: 90px;
+    cursor: pointer;
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.openGift {
+    animation: openGift 1s forwards;
+}
+
+@keyframes openGift {
+    to {
+        transform: scale(8);
+        opacity: 0;
+    }
+}
+
+/* 🎬 COUNTDOWN */
+#countdownScreen {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: black;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9998;
+}
+
+#countText {
+    font-size: 120px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* MAIN */
+.main {
+    opacity: 0;
+    transition: 1s;
+    padding: 20px;
+}
+
+.main.show {
+    opacity: 1;
+}
+
+.title {
+    font-size: 42px;
+    text-shadow: 0 0 20px pink;
+}
+
+/* BALLOONS */
+.balloons span {
+    font-size: 40px;
+    animation: fly 6s infinite;
+}
+
+@keyframes fly {
+    50% {
+        transform: translateY(-60px);
+    }
+}
+
+/* CAKE */
+.cake {
+    font-size: 80px;
+    margin: 20px;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4081;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* GALLERY */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.gallery img {
+    width: 260px;
+    border-radius: 15px;
+    transition: .4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+/* MAGIC */
+.spark {
+    position: fixed;
+    top: -20px;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+.firework {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: gold;
+    border-radius: 50%;
+    animation: explode 1.5s forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: scale(8);
+        opacity: 0;
+    }
+}

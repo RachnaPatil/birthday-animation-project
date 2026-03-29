@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1b1f3b, #302b63);
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* CENTER */
+.center {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+}
+
+.title {
+    font-size: 2.5rem;
+}
+
+.glow {
+    text-shadow: 0 0 20px #ff8edb;
+}
+
+/* BUTTON */
+.btn {
+    padding: 14px 34px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff77cd, #7f7bff);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* CARD */
+.card {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 35px;
+    border-radius: 22px;
+    max-width: 420px;
+    line-height: 1.7;
+}
+
+/* GALLERY */
+.gallery-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding-top: 60px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 15px;
+}
+
+.photo {
+    height: 100px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* SURPRISE */
+.surprise-page {
+    overflow: hidden;
+}
+
+.absolute-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.surprise-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+}
+
+.cake {
+    font-size: 5rem;
+    animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.final-text {
+    font-size: 1.3rem;
+    max-width: 320px;
+    line-height: 1.6;
+}
+
+/* MUSIC BUTTON */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 50%;
+    padding: 10px 14px;
+    color: white;
+    cursor: pointer;
+    z-index: 10;
+}

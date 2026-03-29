@@ -1,0 +1,101 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: 'Cursive', sans-serif;
+}
+
+/* Centered Text Overlay */
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ff6eb4;
+    font-size: 2em;
+    text-align: center;
+    text-shadow: 0 0 10px #ff6eb4, 0 0 20px #ff1493;
+    padding: 0 20px;
+    line-height: 1.4;
+}
+
+/* Proper Heart Shape */
+.heart {
+    position: absolute;
+    bottom: -50px;
+    width: 20px;
+    height: 20px;
+    background-color: pink;
+    transform: rotate(45deg);
+    animation: rise linear infinite;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: inherit;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: -10px;
+}
+
+/* Rise Animation with left-right sway */
+@keyframes rise {
+    0% {
+        transform: translateY(0) translateX(0) rotate(45deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translateY(-50vh) translateX(var(--sway)) rotate(45deg);
+    }
+
+    100% {
+        transform: translateY(-110vh) translateX(var(--sway)) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* Glow effect */
+.glow {
+    box-shadow: 0 0 8px #ff1493, 0 0 15px #ff69b4;
+}
+
+/* Responsive text */
+@media (max-width: 768px) {
+    .overlay {
+        font-size: 1.5em;
+    }
+}
+
+@media (max-width: 480px) {
+    .overlay {
+        font-size: 1.2em;
+    }
+}

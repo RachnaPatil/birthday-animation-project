@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Cookie&family=Quicksand:wght@400;600&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #fceabb, #f8b500);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* White container with extra height for longer messages */
+.container {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 50px 40px;
+    /* extra padding */
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    min-height: 500px;
+    /* taller container */
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-family: 'Cookie', cursive;
+    font-size: 3em;
+    color: #ff6f91;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.2em;
+    color: #333;
+    line-height: 1.6;
+}
+
+.quote {
+    font-style: italic;
+    color: #ff6f91;
+    font-size: 1.1em;
+    margin-top: 20px;
+}
+
+.flower {
+    margin-top: 25px;
+    width: 180px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Glowing text effect */
+.glow {
+    text-shadow: 0 0 10px #ff6f91, 0 0 20px #ff6f91, 0 0 30px #ff6f91;
+    animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+    from {
+        text-shadow: 0 0 10px #ff6f91, 0 0 20px #ff6f91, 0 0 30px #ff6f91;
+    }
+
+    to {
+        text-shadow: 0 0 20px #ffb3c6, 0 0 40px #ffb3c6, 0 0 60px #ffb3c6;
+    }
+}
+
+/* Fade animations */
+.fade {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 1s forwards;
+}
+
+.delay1 {
+    animation-delay: 0.5s;
+}
+
+.delay2 {
+    animation-delay: 1s;
+}
+
+.delay3 {
+    animation-delay: 1.5s;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sparkles (diagonal movement + twinkle) */
+.sparkle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: floatDiagonal 6s linear infinite, twinkle 2s infinite alternate;
+}
+
+@keyframes floatDiagonal {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(100px, -200px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.5;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Floating hearts with random paths */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatRandom 7s linear infinite;
+}
+
+@keyframes floatRandom {
+    0% {
+        transform: translateY(100vh) translateX(0) scale(1);
+        opacity: 0.8;
+    }
+
+    25% {
+        transform: translateY(75vh) translateX(20px) scale(1.1);
+    }
+
+    50% {
+        transform: translateY(50vh) translateX(-20px) scale(1.2);
+        opacity: 1;
+    }
+
+    75% {
+        transform: translateY(25vh) translateX(30px) scale(1.1);
+    }
+
+    100% {
+        transform: translateY(-50px) translateX(0) scale(1);
+        opacity: 0;
+    }
+}
+
+.flower {
+    width: 180px;
+    /* perfect size */
+    margin-top: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    animation: floatImage 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatImage {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
